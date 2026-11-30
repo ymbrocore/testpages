@@ -1,21 +1,88 @@
 <!doctype html>
 <!-- Copyright 2026 Yandex LLC. All rights reserved. -->
 <html lang="ru">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Системный выбор файлов</title>
-  </head>
-  <body>
-    <p>
-      <input type="file" accept="image/*" capture="environment" /> Открыть
-      камеру
-    </p>
-    <p>
-      <input type="file" accept="image/jpeg,image/png" /> Выбрать изображение
-    </p>
-    <p>
-      <input type="file" accept="application/pdf,text/plain" /> Выбрать документ
-    </p>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Системный выбор файлов</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #202124;
+      background: #f5f6f8;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    main { max-width: 1200px; margin: auto; padding: 24px 20px 48px; }
+    h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.25; }
+    h2 { margin: 0 0 20px; font-size: 18px; font-weight: 600; }
+    p { margin: 0 0 12px; }
+    .note { color: #53565c; font-size: 14px; }
+    .pickers {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .picker {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid #d5d9df;
+      border-radius: 12px;
+      background: #fff;
+    }
+    label { display: block; }
+    input {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 4px;
+      border: 1px solid #858b94;
+      border-radius: 6px;
+      color: inherit;
+      background: #fff;
+      font: inherit;
+    }
+    input::file-selector-button {
+      min-height: 34px;
+      margin-inline-end: 10px;
+      padding: 4px 10px;
+      border: 1px solid #858b94;
+      border-radius: 4px;
+      color: #202124;
+      background: #f5f6f8;
+      font: inherit;
+      cursor: pointer;
+    }
+    input:focus-visible { outline: 3px solid #a8c7fa; outline-offset: 3px; }
+    @media (max-width: 800px) {
+      .pickers { grid-template-columns: 1fr; }
+      main { padding: 20px 16px 36px; }
+      h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Системный выбор файлов</h1>
+    <p>Сделайте фото или выберите файл. После выбора имя файла появится рядом с кнопкой.</p>
+    <div class="pickers">
+      <section class="picker" aria-labelledby="camera-title">
+        <h2 id="camera-title"><label for="camera-file">Открыть камеру</label></h2>
+        <p class="note" id="camera-hint">Новое фото с камеры устройства.</p>
+        <input id="camera-file" type="file" accept="image/*" capture="environment" aria-describedby="camera-hint">
+      </section>
+      <section class="picker" aria-labelledby="image-title">
+        <h2 id="image-title"><label for="image-file">Выбрать изображение</label></h2>
+        <p class="note" id="image-hint">Изображение в формате JPEG или PNG.</p>
+        <input id="image-file" type="file" accept="image/jpeg,image/png" aria-describedby="image-hint">
+      </section>
+      <section class="picker" aria-labelledby="document-title">
+        <h2 id="document-title"><label for="document-file">Выбрать документ</label></h2>
+        <p class="note" id="document-hint">Документ в формате TXT или PDF.</p>
+        <input id="document-file" type="file" accept="application/pdf,text/plain" aria-describedby="document-hint">
+      </section>
+    </div>
+  </main>
+</body>
 </html>
