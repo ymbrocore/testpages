@@ -11,8 +11,74 @@ function f() {
   window.location = "intent:" + window.location.href + "#login#Intent;action=android.intent.action.VIEW;end;";
 }
 </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Переход по intent после открытия новой вкладки</title>
+<style data-qa-shared-style="2026-11-30">
+
+/* Shared visual style; test controls, handlers and resources stay unchanged. */
+html:root { background: #f5f6f8; color-scheme: light; }
+body.qa-test-page {
+  box-sizing: border-box; margin: 0; min-height: 100vh; height: auto;
+  background: #f5f6f8; color: #202124; font: 16px/1.5 system-ui, sans-serif;
+}
+body.qa-simple {
+  width: calc(100% - 40px); max-width: 1160px; min-height: 0;
+  margin: 24px auto 48px; padding: 20px; border: 1px solid #d5d9df;
+  border-radius: 12px; background: #fff;
+}
+body.qa-modern { display: block; }
+body.qa-modern > main { box-sizing: border-box; width: 100%; max-width: 1200px; margin: auto; padding: 24px 20px 48px; }
+body.qa-media { padding: 16px; }
+body.qa-test-page h1 { margin-top: 0; font-size: 28px; line-height: 1.25; letter-spacing: normal; }
+:where(body.qa-test-page) h2 { font-size: 24px; line-height: 1.3; }
+:where(body.qa-test-page) h3 { font-size: 18px; line-height: 1.4; }
+:where(body.qa-test-page) p { margin-top: 0; margin-bottom: 12px; }
+:where(body.qa-test-page) a { color: #174ea6; text-underline-offset: 3px; overflow-wrap: anywhere; }
+:where(body.qa-test-page) code { overflow-wrap: anywhere; }
+:where(body.qa-test-page) form {
+  box-sizing: border-box; max-width: 640px; margin-block: 16px;
+  padding: 20px; border: 1px solid #d5d9df; border-radius: 12px; background: #fff;
+}
+:where(body.qa-test-page) button,
+:where(body.qa-test-page) :where(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"])),
+:where(body.qa-test-page) select,
+:where(body.qa-test-page) textarea {
+  box-sizing: border-box; max-width: 100%; min-height: 44px; padding: 8px 10px;
+  border: 1px solid #858b94; border-radius: 6px; color: #202124; background: #fff; font: inherit;
+}
+:where(body.qa-test-page) button,
+:where(body.qa-test-page) input[type="button"],
+:where(body.qa-test-page) input[type="reset"],
+:where(body.qa-test-page) input[type="submit"] { background: #f5f6f8; cursor: pointer; }
+:where(body.qa-test-page) input[type="file"] { width: 100%; }
+:where(body.qa-test-page) input::file-selector-button {
+  min-height: 32px; margin-inline-end: 10px; padding: 4px 10px;
+  border: 1px solid #858b94; border-radius: 4px; color: #202124; background: #f5f6f8; font: inherit;
+}
+:where(body.qa-simple) input:not([type="button"]):not([type="reset"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) { width: min(100%, 360px); margin-block: 4px; }
+:where(body.qa-test-page) a:focus-visible,
+:where(body.qa-test-page) button:focus-visible,
+:where(body.qa-test-page) input:focus-visible,
+:where(body.qa-test-page) select:focus-visible,
+:where(body.qa-test-page) textarea:focus-visible { outline: 3px solid #a8c7fa; outline-offset: 3px; }
+:where(body.qa-test-page) iframe { box-sizing: border-box; max-width: 100%; }
+:where(body.qa-test-page) pre { max-width: 100%; overflow-x: auto; }
+:where(body.qa-test-page) table { max-width: 100%; border-collapse: collapse; }
+:where(body.qa-test-page) th,
+:where(body.qa-test-page) td { padding: 10px 12px; border: 1px solid #d5d9df; text-align: start; overflow-wrap: anywhere; }
+:where(body.qa-test-page) th { background: #f5f6f8; }
+body.qa-test-page [hidden] { display: none !important; }
+@media (max-width: 800px) {
+  body.qa-simple { width: calc(100% - 32px); margin: 20px 16px 36px; padding: 16px; }
+  body.qa-modern > main { padding: 20px 16px 36px; }
+  body.qa-test-page h1 { font-size: 25px; }
+  body.qa-test-page h2 { overflow-wrap: anywhere; }
+}
+
+</style>
 </head>
-<body onload="l();">
+<body onload="l();" class="qa-test-page qa-simple">
 <div id="send">
 <a onclick="setTimeout(f, 5000);" href="http://www.yandex.ru" target="_blank">Go to Yandex</a>
 </div>
