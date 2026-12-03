@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Copyright 2026 Yandex LLC. All rights reserved. -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="unsafe-url">
+  <title>Опасная HTTP-страница в iframe</title>
+  <style>
+    body { max-width: 1000px; margin: 24px auto; padding: 0 16px; font: 16px/1.5 system-ui, sans-serif; }
+    a { overflow-wrap: anywhere; }
+    iframe { display: block; box-sizing: border-box; width: 100%; height: 500px; border: 2px solid #556579; }
+  </style>
+</head>
+<body>
+  <h1>Опасная HTTP-страница в iframe</h1>
+  <p>Категория: unwanted.software.distribution.</p>
+  <p>Адрес внутри iframe:
+    <a href="http://unwanted-software-distribution.test.safebrowsing.yandex/">http://unwanted-software-distribution.test.safebrowsing.yandex/</a>
+  </p>
+  <iframe id="unsafe-frame" title="Опасная тестовая HTTP-страница"
+    src="http://unwanted-software-distribution.test.safebrowsing.yandex/"
+    referrerpolicy="unsafe-url"></iframe>
+</body>
+</html>
