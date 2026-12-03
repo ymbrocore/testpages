@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Copyright 2026 Yandex LLC. All rights reserved. -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="unsafe-url">
+  <title>Safe Browsing: опасная страница в iframe</title>
+  <style>
+    body { max-width: 1000px; margin: 32px auto; padding: 0 20px; font: 16px/1.6 system-ui, sans-serif; color: #17243a; }
+    a { color: #244cbb; overflow-wrap: anywhere; }
+    iframe { display: block; width: 100%; height: 480px; border: 2px solid #556579; }
+    .note { padding: 16px; background: #fff3cc; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <p><a href="https://ymbrocore.github.io/testpages/">Все тестовые страницы</a></p>
+  <h1>Опасная страница в iframe</h1>
+  <p>Категория вложенного ресурса: <strong>unwanted.software.distribution</strong>.</p>
+  <p>Адрес iframe:
+    <a href="http://unwanted-software-distribution.test.safebrowsing.yandex/">http://unwanted-software-distribution.test.safebrowsing.yandex/</a>.
+  </p>
+  <p>Основная страница остаётся на ymbrocore.github.io. Опасный адрес открывается только во вложенном фрейме.</p>
+  <p class="note">GitHub Pages использует HTTPS, а тестовый ресурс — HTTP. Если браузер блокирует iframe
+    как смешанный контент до запроса Safe Browsing, проверка опасного iframe не выполнена.
+    Отсутствие предупреждения в таком случае не является успешным результатом.</p>
+  <iframe id="unsafe-frame" title="Тестовая страница нежелательного ПО"
+    src="http://unwanted-software-distribution.test.safebrowsing.yandex/"
+    referrerpolicy="unsafe-url"></iframe>
+</body>
+</html>
