@@ -1,0 +1,48 @@
+{
+  "version": "2026-12-04",
+  "base": "https://ymbrocore.github.io/testpages/merge-smoke/",
+  "scenarios": [
+    {
+      "id": "s1",
+      "title": "S1. localStorage после обновления приложения",
+      "url": "https://ymbrocore.github.io/testpages/merge-smoke/s1.html"
+    },
+    {
+      "id": "s2",
+      "title": "S2. sessionStorage и независимые вкладки",
+      "url": "https://ymbrocore.github.io/testpages/merge-smoke/s2.html"
+    },
+    {
+      "id": "s3",
+      "title": "S3. Обновление Service Worker и кеша",
+      "url": "https://ymbrocore.github.io/testpages/merge-smoke/s3.html"
+    },
+    {
+      "id": "s4",
+      "title": "S4. Выполнение WebAssembly",
+      "url": "https://ymbrocore.github.io/testpages/merge-smoke/s4.html"
+    },
+    {
+      "id": "s5",
+      "title": "S5. WebGL после фона и изменения окна",
+      "url": "https://ymbrocore.github.io/testpages/merge-smoke/s5.html"
+    },
+    {
+      "id": "s6",
+      "title": "S6. Отзыв разрешений Android",
+      "url": "https://ymbrocore.github.io/testpages/merge-smoke/s6.html"
+    },
+    {
+      "id": "s7",
+      "title": "S7. WebSocket после недоступности сети",
+      "url": "https://ymbrocore.github.io/testpages/merge-smoke/s7.html"
+    },
+    {
+      "id": "s8",
+      "title": "S8. HTTP/2: запрос, форма и файл",
+      "url": "https://ymbrocore.github.io/testpages/merge-smoke/s8.html"
+    }
+  ],
+  "charles": "https://ymbrocore.github.io/testpages/merge-smoke/charles-fixtures.zip",
+  "instructions": "https://ymbrocore.github.io/testpages/merge-smoke/instructions.html"
+}
