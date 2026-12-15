@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Copyright 2026 Yandex LLC. All rights reserved. -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Собственная тёмная тема в Custom Tabs</title>
+  <style>
+    /* Advertise both schemes and implement the dark palette without browser darkening. */
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    html, body { background: #fff; color: #202124; }
+    body {
+      margin: 0;
+      padding: 24px 20px 48px;
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { margin: 0 0 16px; font-size: 30px; line-height: 1.25; }
+    h2 { margin: 0 0 12px; font-size: 21px; line-height: 1.35; }
+    p { margin: 0 0 16px; }
+    .sample {
+      min-height: 240px;
+      margin: 24px 0;
+      padding: 24px;
+      border: 1px solid #d5d9df;
+      border-radius: 12px;
+      background: #fff;
+      color: #202124;
+    }
+    .sample p { font-size: 28px; line-height: 1.5; }
+    .sample p:last-child { margin-bottom: 0; }
+    .load-marker {
+      padding: 16px;
+      border: 1px solid #d5d9df;
+      border-radius: 12px;
+      overflow-wrap: anywhere;
+    }
+    .load-marker p:last-child { margin-bottom: 0; }
+    output { display: block; font-family: ui-monospace, monospace; }
+    a { color: #174ea6; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid #174ea6; outline-offset: 4px; }
+    @media (prefers-color-scheme: dark) {
+      html, body, .sample { background: #202124; color: #f1f3f4; }
+      .sample, .load-marker { border-color: #5f6368; }
+      a { color: #8ab4f8; }
+      :focus-visible { outline-color: #8ab4f8; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Собственная тёмная тема в Custom Tabs</h1>
+    <p>Страница использует собственную тёмную тему. Цвета зависят от предпочитаемой цветовой схемы, которую передаёт браузер.</p>
+    <section class="sample" aria-labelledby="sample-title">
+      <h2 id="sample-title">Тестовый блок</h2>
+      <p>В светлой схеме фон белый, текст тёмный.</p>
+      <p>В тёмной схеме фон тёмный, текст светлый. Эти цвета задаёт сама страница.</p>
+    </section>
+    <p>Тема страницы: <strong id="page-theme">определяется CSS</strong>.</p>
+    <section class="load-marker" aria-labelledby="marker-title">
+      <h2 id="marker-title">Метка загрузки страницы</h2>
+      <p>Перед переключением затемнения запишите метку. Она должна остаться прежней, если страница не перезагрузилась.</p>
+      <p>Метка: <output id="load-id">Ожидание JavaScript</output></p>
+      <p>Время загрузки: <output id="loaded-at">Ожидание JavaScript</output></p>
+      <noscript><p>JavaScript выключен. Проверка цвета доступна, метка загрузки не работает.</p></noscript>
+    </section>
+    <p style="margin-top: 24px">Откройте один и тот же адрес в обычной вкладке и в Custom Tab. Тему окна Custom Tab задаёт приложение, из которого открыта ссылка.</p>
+    <p><a href="https://ymbrocore.github.io/testpages/cct-site-theme.html">Страница без собственной тёмной темы</a></p>
+    <p><a href="https://ymbrocore.github.io/testpages/">Каталог тестовых страниц</a></p>
+  </main>
+  <script>
+    (() => {
+      const loadedAt = new Date();
+      const randomPart = new Uint32Array(2);
+      crypto.getRandomValues(randomPart);
+      document.getElementById('load-id').textContent =
+        Array.from(randomPart, value => value.toString(16).padStart(8, '0')).join('-');
+      document.getElementById('loaded-at').textContent = loadedAt.toISOString();
+      const preferredScheme = matchMedia('(prefers-color-scheme: dark)');
+      const updateThemeLabel = () => {
+        document.getElementById('page-theme').textContent = preferredScheme.matches ? 'тёмная' : 'светлая';
+      };
+      updateThemeLabel();
+      preferredScheme.addEventListener('change', updateThemeLabel);
+    })();
+  </script>
+</body>
+</html>
