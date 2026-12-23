@@ -1,0 +1,265 @@
+<!doctype html>
+<!-- Copyright 2026 Yandex LLC. All rights reserved. -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Три формы банковской карты: срок действия одним полем, отдельными полями месяца и года, выпадающими списками.">
+  <title>Банковская карта — варианты срока действия</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      color: #202124;
+      background: #f5f6f8;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    main { max-width: 1200px; margin: auto; padding: 24px 20px 48px; }
+    h1 { margin: 16px 0 12px; font-size: 28px; line-height: 1.25; }
+    h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.35; }
+    p { margin: 0 0 12px; }
+    a { color: #174ea6; text-underline-offset: 3px; }
+    .note, .hint { color: #53565c; font-size: 14px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 20px 0 28px; }
+    .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    form {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid #d5d9df;
+      border-radius: 12px;
+      background: #fff;
+      scroll-margin-top: 16px;
+    }
+    .variant { min-height: 42px; margin-bottom: 20px; color: #53565c; font-size: 14px; }
+    .field { margin-bottom: 16px; min-width: 0; }
+    label { display: block; margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid #858b94;
+      border-radius: 6px;
+      color: inherit;
+      background: #fff;
+      font: inherit;
+    }
+    input::placeholder { color: #6b7078; opacity: 1; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    legend { margin-bottom: 4px; padding: 0; }
+    .expiry-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hint { margin: 6px 0 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    button {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid #858b94;
+      border-radius: 6px;
+      color: #202124;
+      background: #f5f6f8;
+      font: inherit;
+      cursor: pointer;
+    }
+    button[type="submit"] { border-color: #174ea6; color: #fff; background: #174ea6; }
+    :focus-visible { outline: 3px solid #a8c7fa; outline-offset: 3px; }
+    .result { min-height: 24px; margin: 16px 0 0; overflow-wrap: anywhere; }
+    @media (max-width: 900px) {
+      .forms { grid-template-columns: 1fr; }
+      main { padding: 20px 16px 36px; }
+      h1 { font-size: 25px; }
+      .variant { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="https://ymbrocore.github.io/testpages/">← Каталог тестовых страниц</a>
+    <h1>Банковская карта: варианты срока действия</h1>
+    <p>Три независимые формы для ручного ввода и проверки автозаполнения банковской карты.</p>
+    <p class="note">Используйте тестовые данные. Кнопка «Проверить форму» показывает срок действия на странице.
+      Страница не отправляет введённые данные на сервер и не сохраняет их. Кнопка «Очистить форму» очищает только свою форму.</p>
+    <nav aria-label="Варианты срока действия">
+      <a href="#single">Одно поле</a>
+      <a href="#separate">Два поля</a>
+      <a href="#selects">Выпадающие списки</a>
+    </nav>
+    <noscript><p>Для локальной проверки формы включите JavaScript. Ввод и очистка полей доступны без JavaScript.</p></noscript>
+    <div class="forms">
+      <form id="single" name="card-single-expiry" aria-labelledby="single-title" autocomplete="on" method="dialog">
+        <h2 id="single-title">1. Одно поле</h2>
+        <p class="variant">Месяц и год в одном поле: ММ/ГГ.</p>
+        <div class="field">
+          <label for="single-number">Номер карты</label>
+          <input id="single-number" name="card_number" type="text" autocomplete="cc-number" inputmode="numeric" placeholder="0000 0000 0000 0000">
+        </div>
+        <div class="field">
+          <label for="single-name">Владелец карты</label>
+          <input id="single-name" name="cardholder" type="text" autocomplete="cc-name" placeholder="IVAN IVANOV">
+        </div>
+        <div class="field">
+          <label for="single-expiry">Срок действия</label>
+          <input id="single-expiry" name="expiry_date" type="text" autocomplete="cc-exp" inputmode="numeric" placeholder="ММ/ГГ" aria-describedby="single-hint">
+          <p class="hint" id="single-hint">При вводе цифр после месяца добавляется «/».</p>
+        </div>
+        <div class="field">
+          <label for="single-cvc">CVC / CVV</label>
+          <input id="single-cvc" name="cvc" type="password" autocomplete="cc-csc" inputmode="numeric" placeholder="123">
+        </div>
+        <div class="actions">
+          <button type="submit">Проверить форму</button>
+          <button type="reset">Очистить форму</button>
+        </div>
+        <p class="result" role="status" aria-live="polite"></p>
+      </form>
+
+      <form id="separate" name="card-separate-expiry" aria-labelledby="separate-title" autocomplete="on" method="dialog">
+        <h2 id="separate-title">2. Два поля</h2>
+        <p class="variant">Месяц и год в отдельных полях: ММ и ГГГГ.</p>
+        <div class="field">
+          <label for="separate-number">Номер карты</label>
+          <input id="separate-number" name="card_number" type="text" autocomplete="cc-number" inputmode="numeric" placeholder="0000 0000 0000 0000">
+        </div>
+        <div class="field">
+          <label for="separate-name">Владелец карты</label>
+          <input id="separate-name" name="cardholder" type="text" autocomplete="cc-name" placeholder="IVAN IVANOV">
+        </div>
+        <fieldset>
+          <legend>Срок действия</legend>
+          <div class="expiry-pair">
+            <div class="field">
+              <label for="separate-month">Месяц</label>
+              <input id="separate-month" name="expiry_month" type="text" autocomplete="cc-exp-month" inputmode="numeric" placeholder="ММ">
+            </div>
+            <div class="field">
+              <label for="separate-year">Год</label>
+              <input id="separate-year" name="expiry_year" type="text" autocomplete="cc-exp-year" inputmode="numeric" placeholder="ГГГГ">
+            </div>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="separate-cvc">CVC / CVV</label>
+          <input id="separate-cvc" name="cvc" type="password" autocomplete="cc-csc" inputmode="numeric" placeholder="123">
+        </div>
+        <div class="actions">
+          <button type="submit">Проверить форму</button>
+          <button type="reset">Очистить форму</button>
+        </div>
+        <p class="result" role="status" aria-live="polite"></p>
+      </form>
+
+      <form id="selects" name="card-select-expiry" aria-labelledby="selects-title" autocomplete="on" method="dialog">
+        <h2 id="selects-title">3. Выпадающие списки</h2>
+        <p class="variant">Выбор месяца и четырёхзначного года.</p>
+        <div class="field">
+          <label for="selects-number">Номер карты</label>
+          <input id="selects-number" name="card_number" type="text" autocomplete="cc-number" inputmode="numeric" placeholder="0000 0000 0000 0000">
+        </div>
+        <div class="field">
+          <label for="selects-name">Владелец карты</label>
+          <input id="selects-name" name="cardholder" type="text" autocomplete="cc-name" placeholder="IVAN IVANOV">
+        </div>
+        <fieldset>
+          <legend>Срок действия</legend>
+          <div class="expiry-pair">
+            <div class="field">
+              <label for="selects-month">Месяц</label>
+              <select id="selects-month" name="expiry_month" autocomplete="cc-exp-month">
+                <option value="">ММ</option>
+                <option value="01">01</option>
+                <option value="02">02</option>
+                <option value="03">03</option>
+                <option value="04">04</option>
+                <option value="05">05</option>
+                <option value="06">06</option>
+                <option value="07">07</option>
+                <option value="08">08</option>
+                <option value="09">09</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="selects-year">Год</label>
+              <select id="selects-year" name="expiry_year" autocomplete="cc-exp-year">
+                <option value="">ГГГГ</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+                <option value="2029">2029</option>
+                <option value="2030">2030</option>
+                <option value="2031">2031</option>
+                <option value="2032">2032</option>
+                <option value="2033">2033</option>
+                <option value="2034">2034</option>
+                <option value="2035">2035</option>
+                <option value="2036">2036</option>
+                <option value="2037">2037</option>
+                <option value="2038">2038</option>
+                <option value="2039">2039</option>
+                <option value="2040">2040</option>
+                <option value="2041">2041</option>
+                <option value="2042">2042</option>
+                <option value="2043">2043</option>
+                <option value="2044">2044</option>
+                <option value="2045">2045</option>
+                <option value="2046">2046</option>
+                <option value="2047">2047</option>
+                <option value="2048">2048</option>
+                <option value="2049">2049</option>
+                <option value="2050">2050</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="selects-cvc">CVC / CVV</label>
+          <input id="selects-cvc" name="cvc" type="password" autocomplete="cc-csc" inputmode="numeric" placeholder="123">
+        </div>
+        <div class="actions">
+          <button type="submit">Проверить форму</button>
+          <button type="reset">Очистить форму</button>
+        </div>
+        <p class="result" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+  <script>
+    const expiry = document.getElementById('single-expiry');
+    expiry.addEventListener('beforeinput', event => {
+      if (event.data === '/' && expiry.value[2] === '/' &&
+          expiry.selectionStart === 3 && expiry.selectionEnd === 3) {
+        event.preventDefault();
+      }
+    });
+    expiry.addEventListener('input', event => {
+      if (event.isComposing || !/^\d{2,}$/.test(expiry.value)) return;
+      if (expiry.value.length === 2 && event.inputType?.startsWith('delete')) return;
+      const { value, selectionStart, selectionEnd } = expiry;
+      const separatorPosition = event.inputType === 'deleteContentBackward' ? 3 : 2;
+      expiry.value = value.slice(0, 2) + '/' + value.slice(2);
+      expiry.setSelectionRange(
+        selectionStart + Number(selectionStart >= separatorPosition),
+        selectionEnd + Number(selectionEnd >= separatorPosition),
+      );
+    });
+
+    document.querySelectorAll('form').forEach(form => {
+      const result = form.querySelector('.result');
+      // Keep every check local and leave field values available for inspection.
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const fields = form.elements;
+        const expiryDate = form.id === 'single'
+          ? fields.namedItem('expiry_date').value
+          : [fields.namedItem('expiry_month').value, fields.namedItem('expiry_year').value].join('/');
+        result.textContent = 'Срок действия: ' + (expiryDate === '/' || !expiryDate ? 'не заполнен' : expiryDate) + '.';
+      });
+      form.addEventListener('reset', () => { result.textContent = ''; });
+      form.addEventListener('input', () => { result.textContent = ''; });
+      form.addEventListener('change', () => { result.textContent = ''; });
+    });
+  </script>
+</body>
+</html>
