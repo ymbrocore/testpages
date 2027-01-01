@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Copyright 2027 Yandex LLC. All rights reserved. -->
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Вспомогательный рекламный фрейм</title>
+<style>body{font:18px system-ui;background:#fff2c6}pre{white-space:pre-wrap}</style>
+<h1>Тестовый рекламный фрейм</h1><p id="state">Не нажимайте внутри этого фрейма.</p><pre id="progress"></pre>
+<script>
+let observer;
+function forwardReports(list) {
+  for (const report of list) {
+    if (report.body?.id === 'HeavyAdIntervention')
+      parent.postMessage({kind: 'heavy-ad-report', report: report.toJSON()}, location.origin);
+  }
+}
+if ('ReportingObserver' in window) {
+  observer = new ReportingObserver(forwardReports, {types: ['intervention'], buffered: true});
+  observer.observe();
+  addEventListener('pagehide', () => forwardReports(observer.takeRecords()));
+}
+if (parent === window) {
+  document.querySelector('#state').textContent = 'Это вспомогательная страница. Нагрузка запускается только во фрейме основного стенда.';
+} else {
+  const start = performance.now();
+  let busyTime = 0, checksum = 1;
+  function work() {
+    if (performance.now() - start >= 30000) {
+      document.querySelector('#state').textContent = 'Нагрузка закончилась. Само завершение не подтверждает ограничение.';
+      parent.postMessage({kind: 'cpu-finished'}, location.origin);
+      return;
+    }
+    const begin = performance.now();
+    while (performance.now() - begin < 180) checksum = Math.sqrt(checksum + 123.456);
+    busyTime += performance.now() - begin;
+    document.querySelector('#progress').textContent = 'CPU, мс: ' + Math.round(busyTime) + '\nКонтрольное значение: ' + checksum;
+    setTimeout(work, 20);
+  }
+  setTimeout(work, 1000);
+}
+</script></html>
