@@ -15,5 +15,7 @@ is classified as an ad and that the browser really intervened. Test a new
 navigation rather than relying on reload after an earlier intervention.
 
 The page uses synthetic data. It does not collect identifiers, cookies, or report
-data on a remote server. Deployment and verification of the deployed page are
-still pending.
+data on a remote server. The page and its catalog links have been deployed.
+Catalog search, category filtering, navigation, and frame resource loading were
+checked after deployment. The ad classification and intervention prerequisites
+remain unconfirmed.
