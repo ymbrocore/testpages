@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- Copyright 2027 Yandex LLC. All rights reserved. -->
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Ограничение тяжёлой рекламы — тест</title>
+<style>body{font:18px system-ui;max-width:760px;margin:24px auto;padding:0 16px}button{font:inherit;padding:12px}iframe{width:100%;height:280px;border:2px solid #888}pre{white-space:pre-wrap;overflow-wrap:anywhere} .note{padding:12px;background:#fff2c6}</style>
+<h1>Ограничение тяжёлой рекламы</h1>
+<p>Именованный iframe: <code>qa111200_heavy_ad_frame</code>. Стенд использует только файлы этого репозитория.</p>
+<p class="note">После запуска вкладка создаёт нагрузку CPU максимум на 30 секунд. Не нажимайте внутри iframe:
+взаимодействие с рекламой исключает её из ограничения. Кнопка «Остановить» удаляет фрейм.</p>
+<p>Нужна классификация фрейма как рекламы. Пути <code>ads/</code> и <code>adframe.js</code> предназначены для
+проверки обычных правил классификации. Само имя iframe не гарантирует классификацию.
+Если фрейм не удалён, проверьте Ad Status в DevTools: завершение нагрузки само по себе не означает успех.</p>
+<button id="start">Запустить проверку</button> <button id="stop" disabled>Остановить</button>
+<p id="status" role="status">Готово к запуску.</p><div id="frame"></div><pre id="reports">Настоящих intervention reports пока нет.</pre>
+<script>
+const startButton = document.querySelector('#start');
+const stopButton = document.querySelector('#stop');
+const statusText = document.querySelector('#status');
+const frameHost = document.querySelector('#frame');
+const reportsText = document.querySelector('#reports');
+let currentFrame, deadline, reports = [];
+function showReport(report) {
+  if (report.type !== 'intervention' || report.body?.id !== 'HeavyAdIntervention') return;
+  reports.push(report);
+  reportsText.textContent = JSON.stringify(reports, null, 2);
+  statusText.textContent = 'Получен настоящий HeavyAdIntervention. Проверьте заглушку фрейма и локальный лог Бро.';
+}
+if ('ReportingObserver' in window) {
+  new ReportingObserver(list => list.forEach(r => showReport(r.toJSON())),
+    {types: ['intervention'], buffered: true}).observe();
+}
+addEventListener('message', event => {
+  if (event.origin !== location.origin || event.source !== currentFrame?.contentWindow) return;
+  if (event.data?.kind === 'heavy-ad-report') showReport(event.data.report);
+  if (event.data?.kind === 'cpu-finished' && !reports.length)
+    statusText.textContent = 'Нагрузка завершена без подтверждённого ограничения. Это не успешная проверка.';
+});
+startButton.onclick = () => {
+  if (typeof window.createHeavyAdFrame !== 'function') {
+    statusText.textContent = 'Скрипт ads/adframe.js не загружен. Проверьте блокировку ресурсов; нагрузка не запущена.';
+    return;
+  }
+  reports = [];
+  reportsText.textContent = 'Настоящих intervention reports пока нет.';
+  frameHost.replaceChildren();
+  currentFrame = window.createHeavyAdFrame(frameHost);
+  startButton.disabled = true;
+  stopButton.disabled = false;
+  statusText.textContent = 'Фрейм создан. Ожидается ограничение; не нажимайте внутри него.';
+  deadline = setTimeout(() => {
+    if (!reports.length) statusText.textContent = '35 секунд истекли без HeavyAdIntervention. Проверьте классификацию и настройки.';
+  }, 35000);
+};
+stopButton.onclick = () => {
+  clearTimeout(deadline);
+  frameHost.replaceChildren();
+  currentFrame = undefined;
+  startButton.disabled = false;
+  stopButton.disabled = true;
+  statusText.textContent = 'Фрейм удалён вручную. Ручное удаление не подтверждает ограничение.';
+};
+</script>
+<script src="ads/adframe.js"></script>
+</html>
